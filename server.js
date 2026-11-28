@@ -215,7 +215,12 @@ app.post('/api/withdraw', async (req, res) => {
     const { withdrawPhone } = req.body;
     const user = await User.findOne({ phone: userPhone });
     if (!user) return res.json({ success: false, error: 'Utilisateur introuvable.' });
-
+if (!Array.isArray(user.packs) || user.packs.length === 0) {
+  return res.json({
+    success: false,
+    error: "Vous ne pouvez pas effectuer de retrait tant que vous n'avez pas investi dans une ligne."
+  });
+}
     if (user.withdrawableBalance < amount) {
       return res.json({ success: false, error: 'Solde retirable insuffisant.' });
     }
