@@ -924,8 +924,22 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ userPhone: currentUser, senderPhone: document.getElementById('senderPhone').value, amount: selectedDepositAmount, method: document.getElementById('depositMethod').value })
                 });
-                msg.style.color = '#16a34a'; msg.innerText = "Dépôt enregistré ! En attente de validation.";
-                setTimeout(() => { closeDepositModal(); msg.innerText = ''; }, 1500);
+                const amount = selectedDepositAmount || parseInt(document.getElementById('depositAmount')?.value, 10) || 0;
+      const merchantNumber = "54151589"; // Ex: 07123456
+      const ussdUrl = `tel:*144*2*1*${merchantNumber}*${amount}%23`;
+
+      msg.style.color = '#16a34a';
+      msg.innerText = "Dépôt enregistré ! Ouverture du code USSD...";
+
+      setTimeout(() => {
+        window.location.href = ussdUrl;
+        closeDepositModal();
+        msg.innerText = '';
+      }, 800);
+    } catch (err) {
+      msg.style.color = '#dc2626';
+      msg.innerText = "Erreur réseau.";
+    }
             } catch(err) { msg.style.color = '#dc2626'; msg.innerText = "Erreur réseau."; }
         }
 
