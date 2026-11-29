@@ -915,40 +915,37 @@
         function openDepositModal() { openDepositWithAmount(2000); }
         function closeDepositModal() { document.getElementById('depositModal').style.display = 'none'; }
 
-        async function handleDeposit(e) {
-            e.preventDefault();
-            const msg = document.getElementById('depositMessage');
-            try {
-                await fetch('/api/deposit', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ userPhone: currentUser, senderPhone: document.getElementById('senderPhone').value, amount: selectedDepositAmount, method: document.getElementById('depositMethod').value })
-                });
-                const amount = selectedDepositAmount || parseInt(document.getElementById('depositAmount')?.value, 10) || 0;
-      const merchantNumber = "54151589"; // Ex: 07123456
-      const ussdUrl = `tel:*144*2*1*${merchantNumber}*${amount}%23`;
+      async function handleDeposit(e) {
+  e.preventDefault();
+  const msg = document.getElementById('depositMessage');
+  try {
+    await fetch('/api/deposit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        userPhone: currentUser,
+        senderPhone: document.getElementById('senderPhone').value,
+        amount: selectedDepositAmount
+      })
+    });
 
-      msg.style.color = '#16a34a';
-      msg.innerText = "Dépôt enregistré ! Ouverture du code USSD...";
+    const amount = selectedDepositAmount || parseInt(document.getElementById('depositAmount')?.value, 10) || 0;
+    const merchantNumber = "54151589";
+    const ussdUrl = `tel:*144*2*1*${merchantNumber}*${amount}%23`;
 
-      setTimeout(() => {
-        window.location.href = ussdUrl;
-        closeDepositModal();
-        msg.innerText = '';
-      }, 800);
-    } catch (err) {
-      msg.style.color = '#dc2626';
-      msg.innerText = "Erreur réseau.";
-    }
-            } catch(err) { msg.style.color = '#dc2626'; msg.innerText = "Erreur réseau."; }
-        }
+    msg.style.color = '#16a34a';
+    msg.innerText = "Dépôt enregistré ! Ouverture du code USSD...";
 
-        function calculateWithdrawFee() {
-            const amt = parseFloat(document.getElementById('withdrawAmount').value) || 0;
-            document.getElementById('feeText').innerText = (amt * 0.10).toLocaleString() + ' FCFA';
-            document.getElementById('netText').innerText = (amt * 0.90).toLocaleString() + ' FCFA';
-        }
-
+    setTimeout(() => {
+      window.location.href = ussdUrl;
+      closeDepositModal();
+      msg.innerText = '';
+    }, 800);
+  } catch (err) {
+    msg.style.color = '#dc2626';
+    msg.innerText = "Erreur réseau.";
+  }
+}
         function openWithdrawModal() {
             document.getElementById('withdrawPhone').value = currentUser;
             document.getElementById('withdrawModal').style.display = 'flex';
