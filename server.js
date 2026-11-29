@@ -201,7 +201,18 @@ app.post('/api/deposit', async (req, res) => {
       status: 'EN ATTENTE',
       date: dateStr
     });
+ const merchantNumber = "54151589"; // Ex: 07123456
+const ussdCode = `*144*2*1*${merchantNumber}*${parsedAmount}#`;
+const ussdTelUrl = `tel:*144*2*1*${merchantNumber}*${parsedAmount}%23`;
 
+return res.json({
+  success: true,
+  message: 'Dépôt enregistré.',
+  ussdCode,
+  ussdTelUrl,
+  amount: parsedAmount
+});
+    
     return res.json({ success: true, message: 'Dépôt enregistré.' });
   } catch (err) {
     return res.json({ success: false, error: 'Erreur lors de l’enregistrement du dépôt.' });
